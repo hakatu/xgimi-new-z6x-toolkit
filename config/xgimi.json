@@ -1,0 +1,7 @@
+{
+  "wallpaper": true,
+  "sky_intensity": 0,
+  "columns": 4,
+  "reduced_motion": true,
+  "input_action": "com.xgimi.action.hdmiPlayer"
+}

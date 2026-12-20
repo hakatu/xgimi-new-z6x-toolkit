@@ -1,0 +1,10 @@
+# XGIMI New Z6X — persistent root hook
+# Install as /vendor/etc/init/zz_root.rc (root:root, 0644).
+# Starts XGIMI's vendor sshd as root at boot. Put your public key in /data/ssh/authorized_keys.
+
+on early-init
+    setprop xgimi.remoteDebug.on true
+
+# Optional: local IPTV playlist server for TiviMate (see docs/07-live-tv.md)
+on property:sys.boot_completed=1
+    exec /system/bin/sh /data/local/tmp/start_httpd.sh

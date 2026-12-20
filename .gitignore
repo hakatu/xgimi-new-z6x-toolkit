@@ -1,0 +1,24 @@
+# local work products
+backup/
+kodi-zips/
+*.bin
+*.tar
+*.bak
+*.pyc
+__pycache__/
+
+# private keys — never commit these
+xgimi_root_key*
+id_rsa*
+id_ed25519*
+*.key
+*.pem
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# gradle
+launcher/.gradle/
+launcher/app/build/
+launcher/local.properties

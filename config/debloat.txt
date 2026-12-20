@@ -1,0 +1,48 @@
+# XGIMI New Z6X (XH25L) — firmware v12.7.115
+# 33 packages disabled with: pm disable-user --user 0 <package>
+# Nothing is uninstalled. Restore with: scripts/debloat.sh --restore config/debloat.txt
+
+# Ads, telemetry, accounts
+com.xgimi.adservice
+com.xgimi.datareporter
+com.xgimi.msgcenter
+com.xgimi.account
+
+# Factory, diagnostics, remote management
+com.xgimi.burnin
+com.xgimi.minitvfactory
+com.xgimi.instruction30
+com.xgimi.inuiserver
+com.xgimi.xrmservice
+com.xgimi.appdb
+
+# Chinese content, stores, SDKs
+com.gitvjimi.video
+com.ktcp.tvvideo
+com.hunantv.license
+com.tencent.qqmusicjimisdk
+com.xgimi.doubanfm
+com.xgimi.newappmarket
+com.dangbeimarket
+cm.aptoidetv.pt
+com.baidu.oases
+com.jd.smart.tv.sdk
+com.xgimi.payview
+
+# Shell extras / stock apps
+com.xgimi.atmosphere
+com.xgimi.smartcurtain
+com.xgimi.skinmanager
+com.xgimi.activitypage
+com.xgimi.manager
+com.xgimi.filemanager
+com.xgimi.stream.video
+com.xgimi.stream.media
+
+# Voice / IoT
+com.xgimi.voiceoffline
+com.xgimi.duertts
+com.xgimi.iot
+
+# Stock launcher — disable only AFTER CleanYourTV is installed and verified as Home
+com.xgimi.home
