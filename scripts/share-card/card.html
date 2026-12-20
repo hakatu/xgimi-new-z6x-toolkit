@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>XGIMI New Z6X — Clean home. Real numbers.</title>
+<style>
+  @font-face {
+    font-family: "Outfit";
+    src: url("../../launcher/app/src/main/res/font/outfit.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  :root {
+    --night: #0b0b0d;
+    --paper: #f4f0e6;
+    --sand: #c7c2b7;
+    --ash: #9397a0;
+    --amber: #f0a35c;
+    --teal: #58d6c2;
+    --hairline: rgba(244, 240, 230, 0.16);
+    --sans: "Outfit", "Segoe UI", sans-serif;
+    --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--night);
+  }
+
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    color: var(--paper);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .card {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background:
+      radial-gradient(920px 640px at 1392px 300px, rgba(240, 163, 92, 0.085), rgba(240, 163, 92, 0) 70%),
+      radial-gradient(1200px 800px at 200px 1080px, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0) 70%),
+      var(--night);
+  }
+
+  .identity {
+    position: absolute;
+    left: 96px;
+    top: 92px;
+    margin: 0;
+    font: 400 20px/1.35 var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+
+  h1 {
+    position: absolute;
+    left: 94px;
+    top: 136px;
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 250;
+    font-size: 116px;
+    line-height: 0.99;
+    letter-spacing: -0.022em;
+    color: var(--paper);
+  }
+
+  .deck {
+    position: absolute;
+    left: 96px;
+    top: 396px;
+    width: 740px;
+    margin: 0;
+    font: 400 29px/1.44 var(--sans);
+    color: var(--sand);
+    letter-spacing: 0.002em;
+  }
+
+  .ledger {
+    position: absolute;
+    left: 96px;
+    top: 584px;
+    width: 800px;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    height: 79px;
+    padding: 10px 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .row dt {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+  }
+
+  .name {
+    font: 500 25px/1.15 var(--sans);
+    letter-spacing: 0.004em;
+    color: var(--paper);
+  }
+
+  .source {
+    font: 400 18px/1.3 var(--mono);
+    letter-spacing: 0.005em;
+    color: var(--ash);
+  }
+
+  .row dd {
+    margin: 0;
+    font: 500 46px/1 var(--sans);
+    letter-spacing: -0.012em;
+    font-variant-numeric: tabular-nums;
+    color: var(--paper);
+    white-space: nowrap;
+  }
+
+  .row dd .arrow { color: var(--amber); }
+  .row dd .after { color: var(--teal); }
+  .row dd .unit { font-size: 0.72em; letter-spacing: 0; }
+
+  figure.still {
+    position: absolute;
+    left: 960px;
+    top: 96px;
+    width: 864px;
+    margin: 0;
+  }
+
+  figure.still img {
+    display: block;
+    width: 864px;
+    height: 462px;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid rgba(244, 240, 230, 0.12);
+    box-shadow: 0 36px 70px rgba(11, 11, 13, 0.72);
+  }
+
+  figure.still figcaption {
+    margin-top: 16px;
+    font: 400 19px/1.35 var(--mono);
+    letter-spacing: 0.005em;
+    color: var(--ash);
+  }
+
+  .verified {
+    position: absolute;
+    left: 960px;
+    top: 656px;
+    width: 840px;
+    margin: 0;
+    font: 400 25px/1.55 var(--sans);
+    color: var(--sand);
+  }
+
+  .verified .dot {
+    color: var(--amber);
+    padding: 0 2px;
+  }
+
+  .limit {
+    position: absolute;
+    left: 960px;
+    top: 768px;
+    width: 820px;
+    margin: 0;
+    font: 400 22px/1.5 var(--sans);
+    color: var(--sand);
+  }
+
+  .limit strong {
+    font-weight: 500;
+    color: var(--paper);
+  }
+
+  .footer {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 44px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+    font: 400 19px/1.3 var(--mono);
+    letter-spacing: 0.01em;
+  }
+
+  .footer .url { color: var(--amber); }
+  .footer .stamp { color: var(--ash); text-align: right; }
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="identity">XGIMI NEW Z6X · XH25L · ANDROID 8.0.0 · v12.7.115</p>
+
+  <h1>Clean home.<br>Real numbers.</h1>
+
+  <p class="deck">Rooted over SSH, debloated and running CleanYourTV. A live capture from the projector on 20 Dec 2026.</p>
+
+  <dl class="ledger">
+    <div class="row">
+      <dt><span class="name">MemAvailable</span><span class="source">/proc/meminfo</span></dt>
+      <dd>805 MiB</dd>
+    </div>
+    <div class="row">
+      <dt><span class="name">Free RAM</span><span class="source">dumpsys meminfo · 908 MiB used</span></dt>
+      <dd>528 MiB</dd>
+    </div>
+    <div class="row">
+      <dt><span class="name">Packages disabled</span><span class="source">33 core + 2 optional · reversible</span></dt>
+      <dd>35</dd>
+    </div>
+    <div class="row">
+      <dt><span class="name">Free RAM at boot</span><span class="source">boot-time test · stock → CleanYourTV</span></dt>
+      <dd><span class="was">224</span><span class="arrow"> → </span><span class="after">325</span> <span class="unit">MB</span></dd>
+    </div>
+  </dl>
+
+  <figure class="still">
+    <img src="../../screenshots/home.jpg" width="864" height="486" alt="CleanYourTV home screen on the XGIMI New Z6X: a dark Dune still, the clock at 12:08, and a dock with Apple TV, TizenTube, VLC and Spotify.">
+    <figcaption>CleanYourTV home · com.gathin.tvhome set as default Home</figcaption>
+  </figure>
+
+  <p class="verified">
+    Root SSH on :22<span class="dot"> · </span>setuid su<span class="dot"> · </span>ADB on :5555<br>
+    HDMI input, remote and Wi-Fi all work.
+  </p>
+
+  <p class="limit"><strong>Honest limit:</strong> no Widevine L1 or Google services. Netflix and Apple TV+ still need a certified HDMI stick.</p>
+
+  <footer class="footer">
+    <span class="url">github.com/hakatu/xgimi-new-z6x-toolkit</span>
+    <span class="stamp">Live capture 20 Dec 2026, 12:17 · values vary with what is running</span>
+  </footer>
+</main>
+</body>
+</html>

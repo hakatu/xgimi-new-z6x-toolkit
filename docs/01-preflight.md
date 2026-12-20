@@ -18,8 +18,9 @@ On the projector: **Settings → About / System information**, and the label on 
 | RAM | 1680 MB (no swap) |
 
 **Stop if** the model code is **XH20L** (the older Z6X — not cross-flashable), the build is not
-v12.7.115, or you cannot confirm the model code. Other Z6X builds need a boot image built from their
-own firmware.
+v12.7.115, or you cannot confirm the model code. Do not flash anything from `release/` on a different
+model or build; [10-other-models.md](10-other-models.md) lists the portable parts (launcher,
+careful debloat) and how to check another unit for a root path.
 
 ## 2. Files and hashes
 

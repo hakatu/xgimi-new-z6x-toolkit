@@ -33,6 +33,12 @@ them removed, open an issue.
   git-ignored.
 - **Playlist** — `config/vn.m3u` contains publicly published HLS URLs, no credentials and no keys.
 
+## Screenshot redaction
+
+The CleanYourTV home screenshot in `screenshots/` has the home Wi-Fi network name (SSID) in the
+top-right network pill removed. No LAN IPs, MAC addresses, serial numbers, or SSH keys are present in
+the repository. The performance share card is generated from the redacted screenshot.
+
 ## No DRM circumvention
 
 Nothing in this kit bypasses Widevine, FairPlay, or any other content protection. The Netflix and

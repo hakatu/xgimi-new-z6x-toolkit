@@ -22,13 +22,19 @@ Everything here was tested on a real New Z6X (Android 8.0.0, MStar 6A848). Nothi
 | **Model** | XGIMI **New Z6X** — model/board code **XH25L** (internal name `IRONMAN`, firmware `XGIMI_IRONMAN_XH25L.bin`) |
 | **Firmware** | **v12.7.115**, Android **8.0.0** (API 26) |
 | **SoC / display** | MStar 6A848 (`MSD848`), 1920×1080 @ 240 dpi, 1680 MB RAM |
-| **Not supported** | Old Z6X **XH20L**, Z6, H-series, or any other firmware build |
+| **Not supported** | Old Z6X **XH20L**, Z6, H-series, or any other firmware build — read [docs/10-other-models.md](docs/10-other-models.md) before touching anything |
 
 > [!WARNING]
 > **Do not flash this on a different model or firmware version.** The release only rewrites the
 > `boot` partition via XGIMI's own USB upgrade menu, but a mismatched boot image can leave the
 > projector stuck at the logo. Keep the [stock undo zip](release/) on your PC and confirm your
 > model/build before touching anything.
+>
+> **XGIMI models are not all the same inside.** The launcher and the reversible debloat method
+> usually carry over; the boot image, package list and partition layout do not. If your model code is
+> not **XH25L** or your firmware is not **v12.7.115**, do not flash the release — read
+> [docs/10-other-models.md](docs/10-other-models.md) for what is portable and how to check for a root
+> path safely.
 >
 > This kit is **not affiliated with or endorsed by XGIMI**. Rooting and editing system partitions is
 > at your own risk. No DRM circumvention is included.
@@ -65,7 +71,7 @@ Live capture from the projector on **20 Dec 2026** (CleanYourTV running, ADB + r
 | Home app | `com.gathin.tvhome` / CleanYourTV |
 | Display | 1920×1080 @ 240 dpi, Android 8.0.0, firmware v12.7.115 |
 
-![Performance after cleaning](screenshots/performance-after-cleaning.png)
+![Share card: Clean home. Real numbers. 805 MiB MemAvailable, 528 MiB Free RAM, 35 packages disabled, boot-time free RAM 224 to 325 MB](screenshots/performance-after-cleaning.png)
 
 Memory numbers vary with what is running; read the exact commands used in
 [docs/performance.md](docs/performance.md). Earlier boot-test measurements: **~224 MB free before →
@@ -87,7 +93,8 @@ On the projector: **Settings → About / System information** and the label unde
 - Model code must be **XH25L** (not XH20L).
 - Build must be **v12.7.115**, Android **8.0.0**.
 
-If either is different, stop.
+If either is different, stop — do not flash these files. [docs/10-other-models.md](docs/10-other-models.md)
+covers what may still carry over on your unit and how to check for a root path safely.
 
 ### 2. Download the release zip
 
@@ -200,7 +207,9 @@ Safety rules — confirm these with me before changing anything:
 1. The label/model code is XH25L (NOT XH20L) and the build is v12.7.115 / Android 8.0.0.
 2. I have a FAT32 USB stick and have kept the stock undo zip on my PC or a second stick.
 3. I understand rooting writes the boot partition through the USB upgrade menu and accept the risk.
-If the model or build differs, STOP and tell me. Never use "Upgrade mboot". Never flash a full
+4. My model really is XH25L on v12.7.115. If it differs, STOP: do not flash or install the release,
+   read docs/10-other-models.md, and tell me what is and is not safe for my unit.
+Never use "Upgrade mboot". Never flash a full
 firmware or erase userdata. Never run `pm uninstall` on a preinstalled app. Only disable packages
 from config/debloat.txt (plus optional extras listed in docs/03-debloat.md only if I agree).
 The projector does NOT auto power on after reboot: tell me when to press the power button.
@@ -240,8 +249,10 @@ checklist of done / next steps, and tell me plainly when you are unsure.
 | 7 | TiviMate + local playlist server | [docs/07-live-tv.md](docs/07-live-tv.md) |
 | 8 | Hardware limits (DRM, GMS, YouTube) | [docs/08-limits.md](docs/08-limits.md) |
 | 9 | Troubleshooting and undo | [docs/09-troubleshooting.md](docs/09-troubleshooting.md) |
+| 10 | Other XGIMI models or firmware: what carries over, what would brick | [docs/10-other-models.md](docs/10-other-models.md) |
 | — | How the performance numbers were captured | [docs/performance.md](docs/performance.md) |
 | — | Rebuilding the boot patch from official firmware | [scripts/boot-patch/README.md](scripts/boot-patch/README.md) |
+| — | Share card source, render script and design rules | [scripts/share-card/README.md](scripts/share-card/README.md) · [DESIGN.md](DESIGN.md) |
 
 ### Screenshots
 
@@ -259,13 +270,14 @@ More: [Kodi add-ons](screenshots/kodi-addons.jpg), [Red Bull TV in Kodi](screens
 ```text
 xgimi-new-z6x-toolkit/
 ├─ README.md                  this guide + AI agent prompt
+├─ PRODUCT.md / DESIGN.md     product truth + "Projection Room Slate" design system for imagery
 ├─ release/
 │  ├─ xgimi-new-z6x-root-v12.7.115.zip       extract to FAT32 USB root → flash
 │  ├─ xgimi-new-z6x-stock-undo-v12.7.115.zip stock boot image (keep aside for recovery)
 │  └─ SHA256SUMS.txt
 ├─ docs/                      01 preflight, 02 root, 03 debloat, 04 launcher,
 │                             05 wallpaper, 06 Kodi, 07 Live TV, 08 limits,
-│                             09 troubleshooting, performance
+│                             09 troubleshooting, 10 other XGIMI models, performance
 ├─ scripts/
 │  ├─ debloat.sh / debloat.ps1       disable or restore packages from a list
 │  ├─ backup_apks.sh                 tar installed APKs + package DB
@@ -276,14 +288,15 @@ xgimi-new-z6x-toolkit/
 │  ├─ resolve_kodi_addons.ps1        resolve/download add-ons + deps from Kodi mirror
 │  ├─ enable_kodi_addons.ps1         enable Kodi add-ons over JSON-RPC
 │  ├─ make_wall.ps1                  crop/dim/vignette a photo to 1920×1080
-│  └─ boot-patch/                    how the release boot image was built (reference)
+│  ├─ boot-patch/                    how the release boot image was built (reference)
+│  └─ share-card/                    card.html + render.ps1 for the performance share card
 ├─ config/
 │  ├─ debloat.txt                    33 packages disabled by default
 │  ├─ xgimi.json                     launcher theme overlay
 │  └─ vn.m3u                         sample Vietnamese HLS playlist (geo-restricted)
 ├─ apk/cleanyourtv-xgimi.apk  prebuilt CleanYourTV launcher (v2.3)
 ├─ launcher/                  CleanYourTV source configured for this projector (MIT)
-├─ screenshots/               home, performance, Kodi, TiviMate
+├─ screenshots/               home (network name redacted), share card, Kodi, TiviMate
 ├─ LICENSE                    MIT (CleanYourTV + this kit)
 └─ NOTICE.md                  credits, firmware notice, what is not bundled
 ```
@@ -303,9 +316,14 @@ xgimi-new-z6x-toolkit/
   off until you press the power button.
 - **Voice remote:** the remote's mic is exposed only through XGIMI's vendor voice stack; disabling
   `voiceoffline`/`duertts` turns it off. The projector's own built-in mics remain available to apps.
+- **Not affiliated with XGIMI. Other XGIMI models are not interchangeable.** The boot image and
+  package list here are only for New Z6X **XH25L / v12.7.115**; see
+  [docs/10-other-models.md](docs/10-other-models.md) for what does carry over.
 - **Firmware redistribution:** release zips contain boot-partition images derived from XGIMI's
   official v12.7.115 firmware. All firmware rights remain with XGIMI; they are provided as-is for
   interoperability/recovery. If you are the rights holder and want them removed, open an issue.
+- **Screenshots are redacted:** the home Wi-Fi network name in `screenshots/home.jpg` has been
+  removed; no LAN IPs, MACs, serials or keys are in the repo.
 
 ---
 
@@ -317,4 +335,7 @@ xgimi-new-z6x-toolkit/
 - Kodi add-ons are downloaded from Kodi's official mirror at install time; none are bundled here.
 - The boot patch build reference uses [mstar-bin-tool](https://github.com/linux-jin/mstar-bin-tool)
   concepts; see [scripts/boot-patch/README.md](scripts/boot-patch/README.md).
+- Share-card imagery follows [DESIGN.md](DESIGN.md) and was checked with
+  [Impeccable](https://github.com/pbakaus/impeccable)'s detector (Apache-2.0; no Impeccable code is
+  bundled).
 - This kit's own docs, scripts and release packaging: MIT, see [LICENSE](LICENSE).
